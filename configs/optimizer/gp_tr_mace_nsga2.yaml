@@ -1,0 +1,13 @@
+# gp_tr_mace, but the candidate pool comes from NSGA-II (pop=100, gen=100 --
+# HEBO's own effort) evolving the Gaussian MACE front inside the SAME TuRBO
+# trust region, instead of one Sobol draw. Resolves to
+# mvbo.baselines.gp_tr_mace_baseline.GPTRMACENSGA2Baseline via
+# BASELINE_REGISTRY. Fills the paper's Table 1 "GP-NSGA-II-MACE" cell.
+# `gp_tr_mace_nsga2 - gp_tr_mace` isolates THE MAXIMISER (NSGA-II vs Sobol)
+# -- surrogate, MACE formula, and TR box all pinned. NSGA-II runs at HEBO's
+# own pop=100/gen=100 effort (not row-matched to Sobol), so this is class
+# AND budget together, mirroring the same bundling on the PFN-side
+# tabpfn_nsga2_mace arm; see mvbo.baselines.gp_tr_mace_baseline's module
+# docstring ("What isolates THE MAXIMISER actually means") for why that is
+# the intended reading. Wandb surrogate label: gp_tr_mace_nsga2.
+type: gp_tr_mace_nsga2

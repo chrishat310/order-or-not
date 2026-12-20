@@ -1,0 +1,17 @@
+# tabpfn_nsga2_mace + HEBO's target power-transform (Box-Cox / Yeo-Johnson on the
+# maximisation target g = -y), refit by maximum likelihood every BO iteration.
+#
+# Pairs with tabpfn_nsga2_mace to isolate the TARGET WARP alone -- surrogate,
+# bar-quantile MACE, int/Hamming trust region and the NSGA-II maximiser
+# (pop=100, gen=100) are all pinned; the subclass overrides _standardize_guard
+# and nothing else.
+#
+# Isolates one of the three causes confounded in the +0.0992 [+0.0000, +0.191]
+# hebo_tabpfn - tabpfn_nsga2_mace residual (the others: the missing trust region,
+# and Gaussian-moment vs bar-quantile MACE). Must run on the bbob control tier too
+# -- the residual is engineering-only, and that contrast is the test.
+#
+# See mvbo.baselines.tabpfn_nsga2_mace_warp_baseline for the mechanism, the
+# monotonicity invariants, and the stated deviation from HEBO's orientation.
+# Resolves via mvbo.baselines.BASELINE_REGISTRY.
+type: tabpfn_nsga2_mace_warp

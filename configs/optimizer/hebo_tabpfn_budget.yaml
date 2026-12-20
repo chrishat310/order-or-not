@@ -1,0 +1,7 @@
+# HEBO machinery + frozen TabPFN, inner NSGA-II generation budget cut 100 -> 25.
+# Prices `hebo_tabpfn`'s 113 s/iter: is it structural or inherent? `pop` is left at
+# HEBO's 100 -- only sequential round-trips are cut. NOT a trust region: HEBO's
+# EvolutionOpt searches the full space and has none.
+# See mvbo.baselines.hebo_tabpfn_budget_baseline for the full rationale.
+# Level override: MVBO_HEBO_ACQ_GENS.
+type: hebo_tabpfn_budget

@@ -1,0 +1,9 @@
+# Alias: optimizer=pr -> mvbo.baselines.pr_baseline.PRBaseline
+#
+# The un-warped PR-proxy arm: BoTorch's production mixed-domain pipeline
+# (MixedSingleTaskGP + qLogExpectedImprovement + optimize_acqf_mixed) as a
+# faithful stand-in for Daulton et al.'s Probabilistic Reparameterization
+# (NeurIPS 2022, arXiv:2210.10199) — see the full rationale in the
+# pr_baseline.py module docstring. No HEBO-style input warp (compare against
+# optimizer=hebo_pr for that single-factor ablation).
+type: pr

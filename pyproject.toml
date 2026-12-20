@@ -1,0 +1,91 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mvbo"
+version = "0.1.0"
+description = "Mixed-variable Bayesian optimization with foundation model surrogates"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "botorch>=0.12",
+    "gpytorch>=1.12",
+    # Pinned to the version the paper's TabPFN-v3 runs used (see
+    # requirements-lock.txt). The package version is part of the instrument:
+    # later releases change numerics. The vendored src/tabpfn fork (v2-era)
+    # shadows pip unless MVBO_TABPFN_USE_PIP=1 or MVBO_TABPFN_MODEL_PATH=v3-default.
+    # TabPFNSurrogate detects v3 via inspect.signature and forwards the new
+    # model_path / fit_mode knobs when available.
+    "tabpfn==8.0.8",
+    "matplotlib>=3.9.3",
+    "engibench",
+    "wandb",
+    "numpy",
+    "scipy",
+    "pandas",
+    "hydra-core",
+    "hydra-submitit-launcher",
+    "submitit",
+    "omegaconf",
+    "pytest",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "pytest-mock", "ruff", "mypy"]
+cluster = ["hydra-submitit-launcher", "submitit"]
+# Statistical analysis of the paper (analysis/). Pinned to the versions the frozen fits ran with
+# (python 3.12.7, numpy 1.26.4, pandas 2.2.3, jax 0.4.30, numpyro 0.15.3, scipy 1.12.0, pyarrow 19.0.1).
+analysis = [
+    "numpyro==0.15.3",
+    "jax[cpu]==0.4.30",
+    "numpy==1.26.4",
+    "pandas==2.2.3",
+    "pyarrow==19.0.1",
+    "scipy==1.12.0",
+    "matplotlib==3.10.9",   # version recorded in the PDF producer field of the paper's figures
+    "pymupdf",              # rasterising PDFs for `figcheck`
+]
+tabpfn-botorch = ["pfns>=0.4.2"]
+baselines = [
+    "smac>=2.0.0",
+    "ConfigSpace>=1.0.0",
+    "HEBO>=0.3.5",
+    "optuna>=3.5.0",
+]
+# MCBO is a sub-tree of huawei-noah/HEBO and is not on PyPI. Install via:
+#   git clone https://github.com/huawei-noah/HEBO.git
+#   pip install -e ./HEBO/MCBO
+# After install, ``import mcbo`` works and the casmopolitan/bodi/mat52_hed_ga_tr
+# baselines become available. We keep no dependency entry here because pip
+# cannot resolve a sub-directory install from a git URL across all environments.
+mcbo = []
+hpo = [
+    "openml>=0.14",
+    "lightgbm>=4.0",
+    "xgboost>=1.7",
+    # scikit-learn is already a transitive core dep via tabpfn / botorch
+]
+engineering = [
+    # bocode bundles the engineering-design problem zoo plus the BBOB-mixint
+    # suite (no separate cocoex / OptBenchmarkLibrary build needed).
+    # https://github.com/rosenyu304/BOCoDe
+    "bocode>=1.0.0",
+]
+hpobench = [
+    # Tabular surrogate benchmarks (precomputed lookup tables, no training at query time).
+    # Downloads data to ~/.cache/hpobench/ on first use (~100 MB per model/task).
+    # HPOBench is not on PyPI; install directly:
+    #   pip install "git+https://github.com/automl/HPOBench.git"
+    "hpobench @ git+https://github.com/automl/HPOBench.git",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mvbo"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

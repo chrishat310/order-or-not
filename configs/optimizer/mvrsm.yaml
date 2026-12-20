@@ -1,0 +1,11 @@
+# Alias: optimizer=mvrsm -> mvbo.baselines.MVRSMBaseline
+#
+# MVRSM (Bliek, Guijt, Verwer, de Weerdt, GECCO 2020 Companion,
+# arXiv:2006.04508): a piecewise-linear ReLU-basis surrogate with breakpoints
+# at every integer level, so its local minima take integer values on integer
+# dims by construction — the only integer-native surrogate lineage in this
+# suite (as opposed to relax-then-round, e.g. plain `gp`, or a corrected
+# transformed-kernel GP, `gp_round`). Vendored from github.com/lbliek/MVRSM
+# (MIT License); see src/mvbo/baselines/mvrsm_baseline.py for the full
+# provenance note and adaptation to this repo's shared-init / Method contract.
+type: mvrsm

@@ -1,0 +1,21 @@
+# TuRBO trust-region BO with a TabPFN-v3 surrogate, acquisition pool raised
+# to 2000 (confine-common-count campaign, 2026-09-25): matches the plain
+# frozen-TabPFN arm's pool (bo.n_candidates=2000) so the confinement contrast
+# on the TabPFN side is not also a pool-size contrast.
+#
+# Resolves to mvbo.baselines.turbo_count_variants.TuRBOTabPFNC2000Baseline via
+# BASELINE_REGISTRY. Otherwise identical to turbo_tabpfn: same TR machinery,
+# same bar-distribution EI, isotropic box.
+#
+# The pool is the class constant `_n_candidates_tabpfn = 2000` on the
+# registered class, NOT this file's `n_candidates_tr` field below --
+# run_experiment.py passes baselines NO config kwargs (method_kwargs = {}),
+# so a baseline never reads its own resolved optimizer config. `n_candidates_tr`
+# here is a RECORD of that class constant, kept in lockstep by
+# tests/test_confine_count_variants.py and the launcher's pre-flight, so the
+# resolved .hydra/config.yaml carries the count for an auditor even though
+# the code path never consumes it. The run-time evidence of what was actually
+# drawn is the run.log attestation line TuRBOBaseline.run() already emits:
+# "TuRBO effective acquisition candidate pool: N (surrogate_kind=K)".
+type: turbo_tabpfn_c2000
+n_candidates_tr: 2000

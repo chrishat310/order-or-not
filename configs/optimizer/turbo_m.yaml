@@ -1,0 +1,9 @@
+# TuRBO-m (Eriksson et al. 2019): m parallel trust regions with a Thompson-
+# sampling bandit allocation. Resolves to
+# mvbo.baselines.turbo_baseline.TuRBOMBaseline via BASELINE_REGISTRY.
+# The global+local hybrid that single-region turbo lacks — better on multimodal /
+# global-search problems (rare feasible regions, combinatorial grids), i.e. the
+# gear_train / cantilever_beam failures. GP-only (TS allocation needs a joint
+# posterior; TabPFN cannot supply one). Budget-fair: ~n_init total init points
+# split across regions, n_iterations sequential evals. Wandb label: turbo_gp_m.
+type: turbo_m

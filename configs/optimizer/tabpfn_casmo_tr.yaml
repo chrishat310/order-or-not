@@ -1,0 +1,20 @@
+# Frozen TabPFN + MCBO's Casmopolitan recipe: continuous trust region, categorical
+# Hamming ball, INTERLEAVED-SEARCH acquisition maximiser (acq_opt_id="is"), EI.
+#
+# WHY THIS CONFIG EXISTS (added 2026-09-17, campaign M). `tabpfn_casmo_tr` has been in
+# `mvbo.baselines.BASELINE_REGISTRY` (-> TabPFNCasmoTRBaseline) all along, but no Hydra
+# optimizer config on this branch resolved to it, so the arm could not be launched -- the
+# same defect `tabpfn_ga_tr.yaml` documents for itself, and the reason this arm has zero
+# coverage on the categorical tiers while its three partners each have 11/11 x 10 seeds.
+#
+# WHAT IT IS FOR. Chapter 7's maximiser row bundles the maximiser CLASS with a large
+# effort difference (about 20x on the frozen network against about 5x on the GP), so the
+# row cannot presently be read as a statement about the maximiser alone. The clean
+# class-only contrast is interleaved search against a genetic algorithm with the trust
+# region, the acquisition and the surrogate held fixed. On the GP side that is
+# `bodi` / `casmopolitan` against `mat52_hed_ga_tr`; the frozen-side twin is this arm
+# against `tabpfn_ga_tr`, which is identical to it except `acq_opt_id` ("is" vs "ga").
+#
+# Pairs with `tabpfn_ga_tr` for the frozen-side maximiser contrast.
+# Resolves via mvbo.baselines.BASELINE_REGISTRY / METHOD_REGISTRY. Requires the MCBO library.
+type: tabpfn_casmo_tr

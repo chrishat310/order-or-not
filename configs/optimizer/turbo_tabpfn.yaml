@@ -1,0 +1,8 @@
+# TuRBO trust-region BO with a TabPFN-v3 surrogate + bar-distribution EI.
+# Resolves to mvbo.baselines.turbo_baseline.TuRBOTabPFNBaseline via BASELINE_REGISTRY.
+# Direction-B local search (docs/diagnostic_findings.md Finding 11): the trust
+# region forces local exploitation so the optimiser never chases the far-away
+# high-uncertainty gaps where TabPFN's predictive reverts to a broad prior.
+# The baseline builds its own TabPFN (auto-detects CUDA, v3-raw defaults:
+# backend=tabpfn, n_estimators=8). Surrogate label in wandb: turbo_tabpfn.
+type: turbo_tabpfn

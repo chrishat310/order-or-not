@@ -1,0 +1,10 @@
+# GP + TuRBO trust region + HEBO's MACE ensemble acquisition, scored on
+# TuRBO's existing Sobol-in-TR candidate pool. Resolves to
+# mvbo.baselines.gp_tr_mace_baseline.GPTRMACEBaseline via BASELINE_REGISTRY.
+# Fills the paper's Table 1 "GP-TR-MACE" cell. `gp_tr_mace - turbo_gp`
+# isolates THE ENSEMBLE alone (MACE vs qLogEI) -- identical TR geometry,
+# identical Sobol pool, identical shrink/expand schedule; see
+# mvbo.baselines.gp_tr_mace_baseline's module docstring for the
+# one-stage-contrast constraint this arm exists to satisfy. Wandb surrogate
+# label: gp_tr_mace.
+type: gp_tr_mace

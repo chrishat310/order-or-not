@@ -1,0 +1,3 @@
+# TabPFN + MACE acquisition-ensemble baseline (tabpfn_regime_mace).
+# Resolves via mvbo.baselines.BASELINE_REGISTRY / METHOD_REGISTRY.
+type: tabpfn_regime_mace

@@ -1,0 +1,42 @@
+# Hydra submitit launcher config for ETH Euler cluster
+# Usage: python scripts/run_experiment.py --multirun hydra/launcher=euler [overrides]
+#
+# Euler-specific notes:
+#   - Internet access requires the eth_proxy module (handled in setup_euler.sh)
+#   - Scratch storage: /cluster/scratch/$USER  (fast NVMe, not backed up)
+#   - Home storage: /cluster/home/$USER        (backed up, 16GB quota)
+#   - GPU partitions: gpu (V100/A100), use --gres=gpu:1
+#   - Request only what you need — jobs queue faster with fewer resources
+
+_target_: hydra_plugins.hydra_submitit_launcher.submitit_launcher.SlurmLauncher
+
+# --- Partition ---
+partition: gpu                  # use 'normal' for CPU-only jobs
+
+# --- Resources ---
+nodes: 1
+ntasks_per_node: 1
+cpus_per_task: 4
+mem_gb: 32
+gres: gpu:1                     # remove for CPU-only jobs
+timeout_min: 240                # 4 hours; max on gpu partition is 24h (1440 min)
+
+# --- Job identity ---
+name: mvbo
+comment: "Mixed-variable BO experiment"
+
+# --- Environment ---
+# Load modules and activate venv before the job runs.
+# Update the venv path to wherever you install the project on Euler.
+setup:
+  - module load gcc/8.2.0 python_gpu/3.11.2 eth_proxy
+  - source /cluster/home/${USER}/mixed-var-bo/.venv/bin/activate
+
+# --- Output ---
+# Hydra writes stdout/stderr here; %j = job id, %t = task id
+stderr_to_stdout: true
+submitit_folder: ${hydra.sweep.dir}/.submitit/%j
+
+# --- Email (optional) ---
+# mail_user: your-nethz@ethz.ch
+# mail_type: FAIL

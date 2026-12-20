@@ -1,0 +1,19 @@
+# Alias: optimizer=gp_cei -> run the in-house BO loop (mvbo.bo_loop) with the
+# CEI-lite acquisition (feasibility-weighted EI; see
+# mvbo.acquisitions.constrained_ei.ConstrainedExpectedImprovement). Mirrors
+# gp.yaml (type: bo_loop; the surrogate is picked separately via
+# surrogate.name, same as every other bo_loop alias).
+#
+# KNOWN LIMITATION (verified empirically via hydra.compose this session): a
+# `# @package _global_` override placed in an optimizer/*.yaml file to
+# auto-set `bo.acquisition` gets CLOBBERED by configs/default.yaml's own
+# `_self_` block (which sets `bo.acquisition: ei` and is listed AFTER the
+# `optimizer` group in default.yaml's `defaults:` list, so it composes/wins
+# last). Fixing that would mean reordering default.yaml's defaults list,
+# which is out of scope for this file (default.yaml is not named in the
+# CEI-lite Milestone-1 spec's editable-file list). Until that reorder
+# happens, `bo.acquisition=cei` must be passed explicitly alongside this
+# alias -- it is a plain command-line override, which DOES win (verified):
+#
+#   optimizer=gp_cei surrogate.name=gp bo.acquisition=cei
+type: bo_loop

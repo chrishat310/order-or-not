@@ -1,0 +1,9 @@
+# Alias: optimizer=hebo_pr -> mvbo.baselines.HEBOWarpedPRBaseline
+#
+# The PR-GP pipeline (BoTorch MixedSingleTaskGP + qLogEI + optimize_acqf_mixed)
+# with a HEBO-style learnable Kumaraswamy input warp on the continuous dims.
+# This is the "HEBO + GP + MixedAcqf-from-BoTorch" arm. Compare against
+# optimizer=pr (same pipeline, no warp) for a single-factor ablation of the
+# warped prior, and against optimizer=hebo (full HEBO: warped GP + MACE +
+# NSGA-II) for the difference the MACE/NSGA-II machinery makes.
+type: hebo_pr

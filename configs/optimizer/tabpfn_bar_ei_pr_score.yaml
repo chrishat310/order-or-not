@@ -1,0 +1,27 @@
+# tabpfn_bar_ei_pr_score — the pr_score sibling of the cat-genuine "tabpfn" arm.
+#
+# Same method as `optimizer=bo_loop surrogate.name=tabpfn` (bar-distribution-exact
+# EI on a frozen TabPFN surrogate), but the acquisition is optimized with score-
+# function Probabilistic Reparameterization (REINFORCE over a product-Categorical
+# on the discrete dims, on-vertex only — mvbo.acquisitions.pr_reparam) instead of
+# Sobol candidate sampling. Added to rank against the cat-genuine MCBO baselines
+# (Casmopolitan/BODi/HED) and the sobol tabpfn arm on the 11 genuine-categorical
+# cells (mvbo-cat-genuine project).
+#
+# NOTE (Hydra gotcha): this file is loaded at the `optimizer:` group package, and
+# configs/default.yaml's defaults list is `[optimizer: bo_loop, _self_]` — i.e.
+# default.yaml's OWN `bo:`/`surrogate:` body is merged AFTER whatever this file
+# sets, so `bo.candidate_sampler` / `surrogate.name` CANNOT be set here (they would
+# be silently clobbered back to sobol/gp). This file therefore stays a `type: bo_loop`
+# alias only — the actual arm identity is set via CLI overrides:
+#   optimizer=tabpfn_bar_ei_pr_score surrogate.name=tabpfn bo.candidate_sampler=pr_score
+# The pr_score knobs actually run at n_steps=64, n_samples=32, n_cont_candidates=8
+# (NOT the 32/8/4 this comment used to claim). Those three AcquisitionOptimizer
+# ctor params were stored but never forwarded to pr_score_optimize, which
+# silently used its OWN function defaults (64/32/8) instead — a latent
+# non-wiring bug fixed 2026-07-08 alongside entropy-reg/temp-floor/TR support
+# (mvbo.acquisitions.optimizer.AcquisitionOptimizer). The ctor defaults were
+# changed to 64/32/8 to match, so the benched arm's effective behaviour is
+# unchanged; no extra override is needed for the plain n_steps/n_samples/
+# n_cont_candidates budget.
+type: bo_loop

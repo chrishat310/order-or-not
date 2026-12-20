@@ -1,0 +1,6 @@
+# TuRBO-m (GP) with EI allocation — the acquisition-matched counterpart of
+# turbo_tabpfn_m. Resolves to mvbo.baselines.turbo_baseline.TuRBOMEIBaseline.
+# Same m-region machinery as turbo_m but allocates by Expected Improvement over
+# the global incumbent (not Thompson sampling), so GP vs TabPFN TuRBO-m differ
+# only in the surrogate. Wandb label: turbo_gp_m_ei.
+type: turbo_m_ei

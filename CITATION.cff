@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "order-or-not: benchmark suite and Bayesian optimization harness for 'Order or Not: TabPFN in Mixed-Variable Bayesian Optimization for Engineering Design'"
+type: software
+authors:
+  - family-names: Hatterer
+    given-names: Christophe
+    affiliation: "ETH Zurich; Massachusetts Institute of Technology"
+  - family-names: Yu
+    given-names: Rosen Ting-Ying
+    affiliation: "Massachusetts Institute of Technology"
+  - family-names: Ahmed
+    given-names: Faez
+    affiliation: "Massachusetts Institute of Technology"
+repository-code: "https://github.com/chrishat310/order-or-not"
+license: Apache-2.0
+keywords:
+  - Bayesian optimization
+  - mixed-variable optimization
+  - engineering design
+  - surrogate modeling
+  - tabular foundation models
+  - TabPFN
+preferred-citation:
+  type: article
+  title: "Order or Not: TabPFN in Mixed-Variable Bayesian Optimization for Engineering Design"
+  authors:
+    - family-names: Hatterer
+      given-names: Christophe
+    - family-names: Yu
+      given-names: Rosen Ting-Ying
+    - family-names: Ahmed
+      given-names: Faez
+  year: 2026
+  notes: "arXiv preprint; identifier to be added once assigned."

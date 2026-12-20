@@ -1,0 +1,4 @@
+# Alias: optimizer=gp → run the in-house BO loop (mvbo.bo_loop) with
+# whatever surrogate the parent sweep picks (defaults to surrogate.name=gp
+# in sweep/baseline_extended.yaml). Used by the t6 engineering sweep.
+type: bo_loop

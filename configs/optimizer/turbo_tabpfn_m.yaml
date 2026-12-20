@@ -1,0 +1,6 @@
+# TuRBO-m with a TabPFN-v3 surrogate and EI allocation (TS is unavailable for
+# TabPFN — no joint posterior). Resolves to
+# mvbo.baselines.turbo_baseline.TuRBOTabPFNMBaseline. The foundation-model
+# global+local hybrid; pairs with turbo_m_ei (GP, same EI allocation) for a clean
+# surrogate-only comparison on the global-search failures. Wandb label: turbo_tabpfn_m.
+type: turbo_tabpfn_m

@@ -1,0 +1,26 @@
+# Alias: optimizer=gp_round -> run the in-house BO loop (mvbo.bo_loop) with
+# GPRoundSurrogate (mvbo.surrogates.gp_round_surrogate.GPRoundSurrogate) --
+# the Garrido-Merchan & Hernandez-Lobato (Neurocomputing 2020) transformed-
+# kernel correction for integer dims: values are rounded to the nearest
+# integer grid point BEFORE the kernel evaluates them, instead of being
+# treated as plain continuous inputs (the naive `gp` default). Everything
+# else (acquisition, categorical handling, manifold-learning path) is
+# identical to `gp` -- single-factor ablation, compare directly against
+# optimizer=gp.
+#
+# KNOWN LIMITATION (same class of bug documented in gp_cei.yaml, verified
+# empirically via hydra --cfg job this session): default.yaml's `_self_`
+# block sets `surrogate.name: gp` and composes AFTER the `optimizer` group
+# in default.yaml's `defaults:` list, so it CLOBBERS any `surrogate.name`
+# override placed inside this file via `# @package _global_`. Until
+# default.yaml's defaults ordering is reworked, `surrogate.name=gp_round`
+# must be passed explicitly alongside this alias -- a plain CLI override
+# DOES win (verified: composes correctly, unlike an in-file override):
+#
+#   optimizer=gp_round surrogate.name=gp_round
+#
+# (or set `surrogate.name: gp_round` inside a sweep/*.yaml's own top-level
+# body, the same way baseline_extended.yaml pins `surrogate.name: gp` for
+# its bo_loop arm -- a sweep config's own body composes at `_self_` and
+# wins over default.yaml the same way a CLI override does.)
+type: bo_loop

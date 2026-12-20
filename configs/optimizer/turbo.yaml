@@ -1,0 +1,4 @@
+# TuRBO trust-region BO baseline (Eriksson et al. 2019, NeurIPS).
+# Resolves to mvbo.baselines.turbo_baseline.TurboBaseline via BASELINE_REGISTRY.
+# Used by the t6 engineering sweep. Surrogate label in wandb: turbo_gp.
+type: turbo

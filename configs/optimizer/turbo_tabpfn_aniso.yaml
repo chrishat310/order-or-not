@@ -1,0 +1,9 @@
+# TuRBO + TabPFN-v3 with an ANISOTROPIC trust region: per-dimension TR side
+# lengths set by a finite-difference probe of the surrogate mean (the TabPFN-native
+# replacement for the GP's ARD-lengthscale TR weighting that the isotropic
+# turbo_tabpfn cannot compute). Query-only (no objective evaluations); ~2d extra
+# forward-pass rows per iteration. Resolves to
+# mvbo.baselines.turbo_baseline.TuRBOTabPFNAnisoBaseline via BASELINE_REGISTRY.
+# See docs/brainstorm_anisotropic_tr_pfn.md, turbo.tex sec:turbo_anisotropic.
+# Wandb label: turbo_tabpfn_aniso.
+type: turbo_tabpfn_aniso

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.claude/
+
+# Hydra outputs (symlinked to scratch on clusters)
+outputs/
+multirun/
+analysis_outputs/
+
+# wandb
+wandb/
+
+# Data / results (large files)
+experiments/data/raw/
+experiments/results/
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Logs
+*.out
+CLAUDE.md
+
+# baselines
+CoCaBO_code/
+smac3_output/
+.pypath-mvbo-only/
+
+# Tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# analysis outputs
+analysis_out/

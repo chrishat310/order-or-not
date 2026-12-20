@@ -1,0 +1,7 @@
+# TabPFN + bar-quantile MACE, maximised by NSGA-II (pop=100, gen=100 --
+# HEBO's own effort) instead of tabpfn_int_turbo_mace's one-shot 512-Sobol
+# pool. Pairs with tabpfn_int_turbo_mace to isolate the acquisition
+# MAXIMISER alone -- surrogate, MACE formula and trust region all pinned.
+# See mvbo.baselines.tabpfn_nsga2_mace_baseline for the design + TR-fidelity note.
+# Resolves via mvbo.baselines.BASELINE_REGISTRY / METHOD_REGISTRY.
+type: tabpfn_nsga2_mace

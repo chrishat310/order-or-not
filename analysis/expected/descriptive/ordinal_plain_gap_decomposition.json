@@ -1,0 +1,19 @@
+{
+  "mean_GP_gap": 0.1489601393255423,
+  "mean_TabPFN_gap": 0.06518391716344506,
+  "mean_GP_minus_TabPFN": 0.0837762221620973,
+  "problems_favoring_TabPFN": 8,
+  "per_problem_GP_minus_TabPFN": {
+    "cantilever_beam": 0.13261720138050848,
+    "clutch_brake": 0.015795485589164382,
+    "compression_spring": 0.139452768380988,
+    "euler_bernoulli": 0.0004621984422994215,
+    "pressure_vessel": 0.31433675038202596,
+    "reinforced_concrete_beam": 0.013993200311708094,
+    "speed_reducer_canonical": 0.0043664205738368125,
+    "welded_beam_mixed": 0.049185752236247327
+  },
+  "pressure_vessel_contribution_percent": 46.90124809128727,
+  "cantilever_contribution_percent": 19.787416697411697,
+  "without_pressure_vessel_mean_GP_minus_TabPFN": 0.05083900384496465
+}

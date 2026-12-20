@@ -1,0 +1,9 @@
+group,contrast,outcome,problems,paired_seed_blocks,mean,fixed_problem_paired_seed_percentile_95_lower,fixed_problem_paired_seed_percentile_95_upper,problem_then_paired_seed_percentile_95_lower,problem_then_paired_seed_percentile_95_upper,bayesian_problem_weight_central_95_lower,bayesian_problem_weight_central_95_upper
+ordinal,confinement_sign_gain_difference,sign(y_plain_PFN-y_TR_PFN)-sign(y_plain_GP-y_TR_GP),8,80,-0.3375,-0.55,-0.1125,-0.875,0.1875,-0.8195363217253973,0.11084896676326998
+ordinal,confinement_attainment_gain_difference,I_TR_PFN-I_plain_PFN-I_TR_GP+I_plain_GP,8,80,-0.0625,-0.175,0.0375,-0.3625,0.2125,,
+bbob,confinement_sign_gain_difference,sign(y_plain_PFN-y_TR_PFN)-sign(y_plain_GP-y_TR_GP),15,150,-0.18666666666666668,-0.3333333333333333,-0.04,-0.5066666666666667,0.10666666666666667,-0.4736636448607947,0.0462960511916506
+bbob,confinement_attainment_gain_difference,I_TR_PFN-I_plain_PFN-I_TR_GP+I_plain_GP,15,150,-0.10666666666666667,-0.18666666666666668,-0.02666666666666667,-0.2733333333333333,0.05333333333333334,,
+cat_plain_eng,confinement_sign_gain_difference,sign(y_plain_PFN-y_TR_PFN)-sign(y_plain_GP-y_TR_GP),4,40,-0.35,-0.65,-0.05,-0.95,0.2,-0.8725598041776004,0.023311441832129683
+cat_plain_eng,confinement_attainment_gain_difference,I_TR_PFN-I_plain_PFN-I_TR_GP+I_plain_GP,4,40,-0.1,-0.25,0.05,-0.35,0.15,,
+catcontrol6,confinement_sign_gain_difference,sign(y_plain_PFN-y_TR_PFN)-sign(y_plain_GP-y_TR_GP),6,60,-0.26666666666666666,-0.5333333333333333,0.0,-0.8,0.3,-0.7067649162942251,0.21933984766805728
+catcontrol6,confinement_attainment_gain_difference,I_TR_PFN-I_plain_PFN-I_TR_GP+I_plain_GP,6,60,-0.08333333333333333,-0.21666666666666667,0.03333333333333333,-0.45,0.31666666666666665,,

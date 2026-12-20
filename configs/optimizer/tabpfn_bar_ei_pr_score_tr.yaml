@@ -1,0 +1,30 @@
+# tabpfn_bar_ei_pr_score_tr — Hamming-ball trust-region variant of pr_score.
+#
+# Same bar-distribution-exact-EI-on-frozen-TabPFN method as
+# tabpfn_bar_ei_pr_score.yaml, but the acquisition is optimized with
+# `pr_score_tr` (mvbo.acquisitions.pr_reparam.pr_score_optimize) instead of
+# plain `pr_score`: sampling is restricted to a Hamming ball of radius
+# bo.pr_score_tr_hamming_radius around the current best-so-far incumbent on
+# the discrete dims, plus an optional continuous box of length
+# bo.pr_score_tr_cont_length (as a fraction of each continuous dim's full
+# range) around the incumbent's continuous coordinates. Added 2026-07-08
+# alongside the entropy-reg/temperature-floor exploration fix for plain
+# pr_score's REINFORCE mode collapse (mvbo.acquisitions.pr_reparam).
+#
+# NOTE (Hydra gotcha — same as tabpfn_bar_ei_pr_score.yaml): this file is
+# loaded at the `optimizer:` group package, and configs/default.yaml's
+# defaults list is `[optimizer: bo_loop, _self_]` — i.e. default.yaml's OWN
+# `bo:`/`surrogate:` body is merged AFTER whatever this file sets, so
+# `bo.candidate_sampler` / `surrogate.name` CANNOT be set here (they would be
+# silently clobbered back to sobol/gp). This file therefore stays a
+# `type: bo_loop` alias only — the actual arm identity is set via CLI
+# overrides:
+#   optimizer=tabpfn_bar_ei_pr_score_tr surrogate.name=tabpfn bo.candidate_sampler=pr_score_tr \
+#     bo.pr_score_tr_hamming_radius=3 bo.pr_score_tr_cont_length=0.4
+# Optional exploration knobs (fight REINFORCE mode collapse, same as plain
+# pr_score) can be layered on top:
+#   bo.pr_score_entropy_coef=0.01 bo.pr_score_temp_floor=1.5
+# The pr_score_n_steps/n_samples/n_cont_candidates budget (64/32/8) is the
+# AcquisitionOptimizer defaults for both sampler="pr_score" and
+# sampler="pr_score_tr", so no extra override is needed for them.
+type: bo_loop

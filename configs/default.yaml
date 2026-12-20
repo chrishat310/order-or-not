@@ -1,0 +1,71 @@
+# Default experiment configuration
+# Managed via Hydra: python scripts/run_experiment.py [overrides]
+
+defaults:
+  - optimizer: bo_loop
+  - _self_
+
+surrogate:
+  name: gp          # Options: gp, tabpfn, mixed_gp
+  gp:
+    model_type: single_task   # single_task | mixed_single_task | auto
+    use_manifold_learning: false  # true enables the GP+ manifold-learning baseline
+    manifold_embedding_dim: null
+    embedding_type: deterministic
+    max_embedding_dim: 10
+  tabpfn:
+    device: cpu
+    n_estimators: 8
+    backend: tabpfn   # tabpfn | botorch_pfn
+    use_categorical_features: true   # false -> pre-fix behaviour: cats >=4 levels go to TabPFN's numerical pipeline
+    model_path: null  # null = backend default (vendored fork -> v2 ckpt); "v3-default" = pip pkg settings V3 (needs PYTHONPATH without src/tabpfn + TABPFN_TOKEN)
+
+bo:
+  n_init: 20
+  n_iterations: 20
+  batch_size: 1
+  n_candidates: 2000
+  candidate_sampler: sobol   # sobol | random | gradient | botorch | botorch_acqf | botorch_mixed | nsga2 | pr_score | pr_score_tr
+  # NSGA-II acquisition maximiser (candidate_sampler=nsga2; requires acquisition=mace).
+  # Defaults match HEBO's call site: EvolutionOpt(..., pop=100, iters=100).
+  nsga2_pop: 100
+  nsga2_gens: 100
+  seed: 0
+  acquisition: ei
+  use_bar_ei: true
+  acq_beta: 2.0
+  output_transform: standardize
+  input_transform: normalize
+  # Direction-D Tier-1 recalibration. null (default) = no recalibration;
+  # "isotonic" = offline isotonic on PIT history; "aci" = online Gibbs-Candès
+  # EWMA scalar bias correction. See mvbo.recalibration.
+  recalibrator_name: null
+  recalibrator_min_history: 5
+  # Persist the raw (X, y) trajectory + discrete-dim metadata to history.pt in
+  # the per-run Hydra dir, for offline encoding-panel / lens (Stage 0) analysis.
+  # Off by default; BOResult is otherwise in-memory only and never hits disk.
+  dump_history: false
+  # pr_score / pr_score_tr exploration + trust-region knobs (all OFF by
+  # default — see mvbo.acquisitions.pr_reparam.pr_score_optimize). entropy_coef
+  # and temp_floor fight REINFORCE mode collapse; tr_hamming_radius/tr_cont_length
+  # only take effect when bo.candidate_sampler=pr_score_tr.
+  pr_score_entropy_coef: 0.0
+  pr_score_temp_floor: null
+  pr_score_tr_hamming_radius: null
+  pr_score_tr_cont_length: null
+  # pr_score REINFORCE budget. Defaults 64/32/8 = historical effective values;
+  # set 32/8/4 for the Sobol-cost-matched line (~1024 acq point-evals/iter).
+  pr_score_n_steps: 64
+  pr_score_n_samples: 32
+  pr_score_n_cont_candidates: 8
+
+benchmark:
+  name: branin_categorical
+  seed: 0
+
+logging:
+  use_wandb: false
+  wandb_project: mixed-var-bo-baselines
+  wandb_entity: null        # set to your own W&B entity
+  wandb_mode: online        # online | offline | disabled
+  log_level: INFO

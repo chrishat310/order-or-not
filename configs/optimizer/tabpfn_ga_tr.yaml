@@ -1,0 +1,21 @@
+# Frozen TabPFN + MCBO's genetic-algorithm trust-region optimizer.
+#
+# WHY THIS CONFIG EXISTS (added 2026-08-20). `tabpfn_ga_tr` has been in
+# `mvbo.baselines.BASELINE_REGISTRY` (-> TabPFNGATRBaseline) all along, but no
+# Hydra optimizer config resolved to it, so the arm could not be launched --
+# which is a large part of why it has ZERO coverage on the engineering tier
+# while its GP-side partner `mat52_hed_ga_tr` has 8/8.
+#
+# WHAT IT IS FOR. `08_discussion` argues that a GLOBAL population-based search
+# damages a frozen model, by spending its queries in unsampled regions where
+# the model's uncertainty is misshapen, more than it damages a GP. That claim
+# currently has no frozen-side arm behind it on this tier. Meanwhile A7
+# (2026-08-20) measured a TR-CONFINED population maximiser on the same frozen
+# model and found it HELPS: +0.112, CrI [+0.010, +0.217], P=0.985. The two are
+# not in conflict -- confined is not global -- so this arm is the
+# discriminating experiment, and it is informative whichever way it lands:
+# negative confirms the mechanism, positive falsifies it.
+#
+# Pairs with `mat52_hed_ga_tr` for the double difference.
+# Resolves via mvbo.baselines.BASELINE_REGISTRY / METHOD_REGISTRY.
+type: tabpfn_ga_tr

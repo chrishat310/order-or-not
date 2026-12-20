@@ -1,0 +1,7 @@
+# Canonical TuRBO-1 (Eriksson et al. 2019) with a GP surrogate and Thompson
+# sampling — the original TuRBO acquisition. Resolves to
+# mvbo.baselines.turbo_baseline.TuRBOTSBaseline via BASELINE_REGISTRY.
+# Reference baseline: confirms that the EI substitution in `turbo` (qLogEI, used
+# so the GP and TabPFN arms are acquisition-matched) does not handicap the GP
+# TuRBO. GP-only — TabPFN cannot do TS (no joint posterior). Wandb label: turbo_gp_ts.
+type: turbo_ts

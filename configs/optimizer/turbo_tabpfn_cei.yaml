@@ -1,0 +1,10 @@
+# TuRBO trust-region BO with a TabPFN-v3 surrogate + feasibility-weighted EI
+# (CEI-lite Milestone 2): the constraint-aware pair of turbo_tabpfn -- same TR
+# machinery, in-TR candidate score becomes EI(x) * prod_j P(g_j(x) <= 0) via
+# per-constraint GPSurrogate models (Gardner et al. 2014), matching the gp+cei
+# arm's method (Milestone 1) so the two CEI arms are methodologically identical.
+# Resolves to mvbo.baselines.turbo_baseline.TuRBOTabPFNCEIBaseline via
+# BASELINE_REGISTRY. On an unconstrained benchmark this reduces to plain
+# turbo_tabpfn (no constraint models fit). Surrogate label in wandb:
+# turbo_tabpfn_cei.
+type: turbo_tabpfn_cei
