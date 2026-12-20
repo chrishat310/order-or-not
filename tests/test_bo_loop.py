@@ -6,6 +6,7 @@ function, then smoke-tests the mixed-variable BraninWithCategoricals.
 
 import math
 
+import pytest
 import torch
 
 from mvbo.surrogates.base import BaseSurrogate
@@ -159,6 +160,7 @@ class TestBOLoopGPMixedVariable:
         assert result.X_all.shape[0] == 6
 
     def test_tabpfn_botorch_pfn_uses_botorch_optimizer(self, monkeypatch):
+        pytest.importorskip("pfns", reason="needs the optional tabpfn-botorch extra")
         from mvbo.benchmarks.synthetic import BraninWithCategoricals
         from mvbo.bo_loop import BayesianOptimizationLoop, BOConfig
         from mvbo.surrogates.tabpfn_surrogate import TabPFNSurrogate
@@ -193,6 +195,7 @@ class TestBOLoopGPMixedVariable:
 
     def test_tabpfn_botorch_pfn_with_botorch_sampler(self, monkeypatch):
         """Test TabPFN PFN backend with optimize_acqf (botorch sampler, not mixed)."""
+        pytest.importorskip("pfns", reason="needs the optional tabpfn-botorch extra")
         from mvbo.benchmarks.synthetic import BraninWithCategoricals
         from mvbo.bo_loop import BayesianOptimizationLoop, BOConfig
         from mvbo.surrogates.tabpfn_surrogate import TabPFNSurrogate
@@ -274,6 +277,8 @@ class _QuadraticSurrogate(BaseSurrogate):
         y: torch.Tensor,
         cat_dims: list[int] | None = None,
         cat_cardinalities: list[int] | None = None,
+        int_dims: list[int] | None = None,
+        int_cardinalities: list[int] | None = None,
     ) -> None:
         self._is_fitted = True
 
