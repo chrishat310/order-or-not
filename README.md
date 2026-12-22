@@ -3,11 +3,11 @@
 Code for **"Order or Not: TabPFN in Mixed-Variable Bayesian Optimization for
 Engineering Design"** (Christophe Hatterer, Rosen Ting-Ying Yu, Faez Ahmed, 2026).
 
-> **Status: pre-release.** This repository holds the benchmark suite and the
-> Bayesian-optimization harness. The analysis scripts that regenerate the
-> paper's tables and figures, the configuration table and the link to the
-> archived run records are still being added. The arXiv identifier and the
-> dataset DOI will appear here once assigned.
+This repository holds the benchmark suite, the Bayesian-optimization harness and the
+analysis code that regenerates the paper's figures and main 13-configuration results.
+
+**Data:** the derived run records are on Zenodo, https://doi.org/10.5281/zenodo.25541829.
+The arXiv identifier will be added here once assigned.
 
 ## What is here
 
