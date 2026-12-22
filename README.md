@@ -42,7 +42,7 @@ MCBO installs from git rather than PyPI; see `pyproject.toml`.
 `requirements-lock.txt` records the environment the paper's runs used
 (`tabpfn==8.0.8`).
 
-The paper's wider-field comparison (its Figure 5) also includes LVGP (Zhang et al., 2020, https://doi.org/10.1080/00401706.2019.1638834) and CoCaBO (Ru et al., 2020, https://arxiv.org/abs/1906.08878). Their runs are in the dataset and the analysis code reads them, but their implementations are not in this repository. They are available from the original authors: LVGP-Bayes at https://github.com/syerramilli/lvgp-bayes (its licence does not allow redistribution) and CoCaBO at https://github.com/rubinxin/CoCaBO_code (MIT licence).
+The paper's wider-field comparison (its Figure 5) also includes LVGP (Zhang et al., 2020, https://doi.org/10.1080/00401706.2019.1638834) and CoCaBO (Ru et al., 2020, https://arxiv.org/abs/1906.08878). The dataset holds the summary results behind that figure (success curves, per-problem rates and ranks), not their individual runs, and their implementations are not in this repository. They are available from the original authors: LVGP-Bayes at https://github.com/syerramilli/lvgp-bayes (its licence does not allow redistribution) and CoCaBO at https://github.com/rubinxin/CoCaBO_code (MIT licence).
 
 ### TabPFN weights are not redistributed
 
